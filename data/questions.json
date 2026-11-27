@@ -1,0 +1,103 @@
+[
+ {
+  "q": "How many days do I have to return something?",
+  "must": [
+   "47"
+  ]
+ },
+ {
+  "q": "How long does delivery to Canada take?",
+  "must": [
+   "6 to 9",
+   "6-9",
+   "6\u20139"
+  ]
+ },
+ {
+  "q": "How much does shipping cost on a 100 dollar order?",
+  "must": [
+   "14.50"
+  ]
+ },
+ {
+  "q": "How long is the warranty on a steel frame?",
+  "must": [
+   "11"
+  ]
+ },
+ {
+  "q": "What is your support phone number?",
+  "must": [
+   "250-555-0147"
+  ]
+ },
+ {
+  "q": "How much weight can the Heron rack carry?",
+  "must": [
+   "27"
+  ]
+ },
+ {
+  "q": "What is the biggest tire the Wren fits with fenders?",
+  "must": [
+   "42"
+  ]
+ },
+ {
+  "q": "How long after paying can I still change my order?",
+  "must": [
+   "90"
+  ]
+ },
+ {
+  "q": "Do you take American Express?",
+  "must": [
+   "not",
+   "No",
+   "no"
+  ]
+ },
+ {
+  "q": "How often does the Osprey hub need an oil change?",
+  "must": [
+   "4,500",
+   "4500"
+  ]
+ },
+ {
+  "q": "What is the student discount code?",
+  "must": [
+   "QUILL12"
+  ]
+ },
+ {
+  "q": "How long does it take to finish assembling a bike?",
+  "must": [
+   "35"
+  ]
+ },
+ {
+  "q": "Which Finch stem batch codes are recalled?",
+  "must": [
+   "FS-2210"
+  ]
+ },
+ {
+  "q": "Which day is the Guelph showroom closed?",
+  "must": [
+   "Monday"
+  ]
+ },
+ {
+  "q": "How far does the Kestrel kit go on one charge?",
+  "must": [
+   "68"
+  ]
+ },
+ {
+  "q": "How old can a frame be for a trade-in?",
+  "must": [
+   "6"
+  ]
+ }
+]

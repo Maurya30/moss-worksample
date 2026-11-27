@@ -1,0 +1,114 @@
+[
+ {
+  "id": "doc1",
+  "text": "What is the return window? Tessel Cycles accepts returns within 47 days of delivery. Opened drivetrain parts cannot be returned.",
+  "metadata": {
+   "category": "returns"
+  }
+ },
+ {
+  "id": "doc2",
+  "text": "Do you ship to Canada? Yes. Tessel Cycles ships to Canada from the Kelowna warehouse, and delivery takes 6 to 9 business days.",
+  "metadata": {
+   "category": "shipping"
+  }
+ },
+ {
+  "id": "doc3",
+  "text": "How much is shipping? Shipping is a flat 14.50 dollars on orders under 180 dollars and free above that.",
+  "metadata": {
+   "category": "shipping"
+  }
+ },
+ {
+  "id": "doc4",
+  "text": "How long is the frame warranty? Steel frames carry an 11 year warranty. Carbon forks carry a 3 year warranty.",
+  "metadata": {
+   "category": "warranty"
+  }
+ },
+ {
+  "id": "doc5",
+  "text": "What are the support hours? Phone support runs 7:30 to 16:00 Pacific time, Tuesday to Saturday. The number is 250-555-0147.",
+  "metadata": {
+   "category": "support"
+  }
+ },
+ {
+  "id": "doc6",
+  "text": "What is the weight limit of the Heron cargo rack? The Heron rack is rated for 27 kilograms.",
+  "metadata": {
+   "category": "product"
+  }
+ },
+ {
+  "id": "doc7",
+  "text": "Which tire sizes fit the Wren frame? The Wren frame clears 700x42 with fenders and 700x48 without.",
+  "metadata": {
+   "category": "product"
+  }
+ },
+ {
+  "id": "doc8",
+  "text": "Can I change my order after paying? Orders can be changed for 90 minutes after payment. After that they are locked for packing.",
+  "metadata": {
+   "category": "orders"
+  }
+ },
+ {
+  "id": "doc9",
+  "text": "Which payment methods do you accept? Visa, Mastercard, Interac e-Transfer and Tessel store credit. American Express is not accepted.",
+  "metadata": {
+   "category": "payments"
+  }
+ },
+ {
+  "id": "doc10",
+  "text": "How often should the Osprey hub be serviced? The Osprey internal hub needs an oil change every 4,500 kilometres.",
+  "metadata": {
+   "category": "service"
+  }
+ },
+ {
+  "id": "doc11",
+  "text": "Is there a student discount? Students get 12 percent off with code QUILL12, once per calendar year.",
+  "metadata": {
+   "category": "discounts"
+  }
+ },
+ {
+  "id": "doc12",
+  "text": "Do bikes arrive assembled? Bikes ship 85 percent assembled. The front wheel, pedals and handlebar need fitting, about 35 minutes of work.",
+  "metadata": {
+   "category": "assembly"
+  }
+ },
+ {
+  "id": "doc13",
+  "text": "Is there a recall on the Finch stem? Finch stems made between March and June 2025, batch codes FS-2210 to FS-2267, are recalled and replaced free.",
+  "metadata": {
+   "category": "recall"
+  }
+ },
+ {
+  "id": "doc14",
+  "text": "Where are your stores? Tessel has showrooms in Kelowna, Guelph and Halifax. The Guelph showroom is closed on Mondays.",
+  "metadata": {
+   "category": "stores"
+  }
+ },
+ {
+  "id": "doc15",
+  "text": "What is the range of the Kestrel e-assist kit? The Kestrel kit gives about 68 kilometres per charge at assist level 2.",
+  "metadata": {
+   "category": "battery"
+  }
+ },
+ {
+  "id": "doc16",
+  "text": "Do you take trade-ins? Trade-ins are accepted on frames under 6 years old, for up to 30 percent of the original price.",
+  "metadata": {
+   "category": "trade"
+  }
+ }
+]

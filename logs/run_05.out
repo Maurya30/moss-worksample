@@ -1,0 +1,62 @@
+0 I keep worrying about whether my work will pay off | local 8.2 | fastlane 1033.6270411498845 | haiku 569.9322079308331 | dharma 3481.515666935593
+1 How do I stop being so attached to outcomes? | local 19.8 | fastlane 318.9798751845956 | haiku 1864.1865837853402 | dharma 1319.8375420179218
+2 I am angry at my brother and I can't let it go. | local 5.9 | fastlane 224.1650829091668 | haiku 473.6347908619791 | dharma 877.4435829836875
+3 What does the Gita say happens to the soul when th | local 8.4 | fastlane 203.27137503772974 | haiku 845.8045420702547 | dharma 1507.781291846186
+4 I feel like giving up on my studies. | local 5.4 | fastlane 179.47974987328053 | haiku 836.1441669985652 | dharma 1934.3674590345472
+5 How should I deal with fear before a big decision? | local 2.4 | fastlane 218.61091698519886 | haiku 437.60787486098707 | dharma 1071.840082993731
+6 What is the self according to the Upanishads? | local 8.7 | fastlane 224.8487500473857 | haiku 401.20066702365875 | dharma 1020.2133331913501
+7 I can't control my mind when I try to meditate. | local 4.1 | fastlane 269.8042909614742 | haiku 439.3108328804374 | dharma 1200.5720420274884
+8 Is it wrong to want success and money? | local 13.3 | fastlane 349.21625000424683 | haiku 430.34774996340275 | dharma 1235.5541251599789
+9 Someone I love died last month. How do I carry thi | local 9.7 | fastlane 214.57124990411103 | haiku 542.7450418937951 | dharma 1174.313124967739
+10 What does it mean to act without desire for the fr | local 2.2 | fastlane 185.45012501999736 | haiku 511.4082919899374 | dharma 1059.2035830486566
+11 How do I know what my duty is? | local 2.3 | fastlane 163.60658290795982 | haiku 412.16712491586804 | dharma 1462.6293340697885
+12 Which verse talks about the mind being a friend or | local 11.1 | fastlane 167.4630839843303 | haiku 419.43525010719895 | dharma 1023.9423750899732
+13 I feel jealous of my friends' achievements. | local 4.9 | fastlane 226.75274987705052 | haiku 439.0460420399904 | dharma 1199.338125064969
+14 What is Om and why is it chanted? | local 13.6 | fastlane 186.2389580346644 | haiku 380.7048329617828 | dharma 841.9627081602812
+15 How can I be steady in both success and failure? | local 7.5 | fastlane 219.14762491360307 | haiku 1142.7007920574397 | dharma 1337.9612921271473
+16 What do the Vedas say about Agni? | local 2.1 | fastlane 184.18862507678568 | haiku 766.5179579053074 | dharma 964.0519581735134
+17 I am lonely in a new city. | local 16.1 | fastlane 238.0237919278443 | haiku 569.1964998841286 | dharma 1192.150624934584
+18 What is the difference between knowledge and devot | local 7.9 | fastlane 197.64329213649035 | haiku 479.87754200585186 | dharma 886.049416847527
+19 How do I forgive myself for a mistake? | local 9.0 | fastlane 156.645999988541 | haiku 509.40745789557695 | dharma 910.3630420286208
+{
+ "moss/fastlane-1": {
+  "n": 20,
+  "min": 156.6,
+  "p50": 216.6,
+  "p90": 322.0,
+  "p99": 903.6,
+  "max": 1033.6
+ },
+ "anthropic/claude-haiku-5.5": {
+  "n": 20,
+  "min": 380.7,
+  "p50": 494.6,
+  "p90": 875.5,
+  "p99": 1727.1,
+  "max": 1864.2
+ },
+ "dharma /chat": {
+  "n": 20,
+  "min": 842.0,
+  "p50": 1183.2,
+  "p90": 1550.4,
+  "p99": 3187.6,
+  "max": 3481.5
+ },
+ "local_query_ms": {
+  "n": 20,
+  "min": 2.1,
+  "p50": 8.1,
+  "p90": 13.8,
+  "p99": 19.1,
+  "max": 19.8
+ },
+ "retrieve_ms": {
+  "n": 20,
+  "min": 8.2,
+  "p50": 9.7,
+  "p90": 11.6,
+  "p99": 601.5,
+  "max": 738.6
+ }
+}
