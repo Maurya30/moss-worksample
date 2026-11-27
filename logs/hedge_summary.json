@@ -1,0 +1,36 @@
+{
+ "n_per_arm": 200,
+ "hedge_after_ms": 350,
+ "plain": {
+  "ok": 200,
+  "ttft_ms": {
+   "n": 200,
+   "min": 121.4,
+   "p50": 179.6,
+   "p90": 247.8,
+   "p99": 308.1,
+   "max": 434.2
+  },
+  "over_500ms": 0,
+  "over_1000ms": 0,
+  "hedges_fired": 0,
+  "backup_won": 0,
+  "errors": 0
+ },
+ "hedged": {
+  "ok": 200,
+  "ttft_ms": {
+   "n": 200,
+   "min": 119.7,
+   "p50": 182.2,
+   "p90": 232.0,
+   "p99": 267.4,
+   "max": 337.6
+  },
+  "over_500ms": 0,
+  "over_1000ms": 0,
+  "hedges_fired": 0,
+  "backup_won": 0,
+  "errors": 0
+ }
+}

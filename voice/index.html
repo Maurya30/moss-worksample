@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Talk to Krishna</title>
+<style>
+  :root {
+    --bg: #14110d; --surface: #1e1a14; --surface2: #29231a; --border: #3a3226;
+    --text: #f3ece0; --muted: #a39a8a; --gold: #c9821e; --gold-ink: #2a1a00;
+    --ok: #7fb685; --warn: #e0a84a; --bad: #d9705f;
+  }
+  @media (prefers-color-scheme: light) {
+    :root { --bg: #faf6ee; --surface: #ffffff; --surface2: #f3ecdf; --border: #e2d8c5;
+            --text: #2a2218; --muted: #7a6f5e; --ok: #3f7d47; --warn: #9a6a12; --bad: #a8402f; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+         font: 16px/1.5 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 28px 16px 48px; }
+  header { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  h1 { font: 600 26px/1.2 ui-serif, Georgia, serif; margin: 0; letter-spacing: 0.01em; }
+  header p { margin: 0; color: var(--muted); font-size: 14px; }
+  .stage { margin-top: 22px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+  #mic { width: 92px; height: 92px; border-radius: 50%; border: 2px solid var(--gold); background: var(--surface);
+         color: var(--gold); cursor: pointer; display: grid; place-items: center; transition: transform .12s, background .12s; }
+  #mic:hover { transform: scale(1.03); }
+  #mic.listening { background: var(--gold); color: var(--gold-ink); animation: pulse 1.4s infinite; }
+  #mic.speaking { border-style: dashed; }
+  @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(201,130,30,.5);} 100% { box-shadow: 0 0 0 22px rgba(201,130,30,0);} }
+  @media (prefers-reduced-motion: reduce) { #mic.listening { animation: none; } }
+  #state { color: var(--muted); font-size: 14px; min-height: 21px; text-align: center; }
+  form { display: flex; gap: 8px; width: 100%; }
+  input[type=text] { flex: 1; min-width: 0; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border);
+         background: var(--surface); color: var(--text); font: inherit; }
+  button.send { padding: 10px 16px; border-radius: 10px; border: 0; background: var(--gold); color: var(--gold-ink);
+         font: 600 15px/1 inherit; cursor: pointer; }
+  .opts { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; color: var(--muted); font-size: 13px; }
+  .opts label { display: flex; align-items: center; gap: 6px; cursor: pointer; }
+  #chat { margin-top: 22px; display: flex; flex-direction: column; gap: 22px; }
+  .exchange { display: flex; flex-direction: column; gap: 10px; }
+  .turn { padding: 12px 14px; border-radius: 14px; border: 1px solid var(--border); background: var(--surface); }
+  .turn.user { align-self: flex-end; background: var(--surface2); max-width: 85%; }
+  .turn.krishna { font: 17px/1.55 ui-serif, Georgia, serif; }
+  .turn .who { font: 600 11px/1 ui-sans-serif, system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase;
+               color: var(--muted); margin-bottom: 6px; }
+  .verse { color: var(--gold); font-weight: 600; white-space: nowrap; }
+  .hud { margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border);
+         font: 12px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--muted); }
+  .bar { position: relative; height: 10px; border-radius: 5px; background: var(--surface2); overflow: hidden; margin: 6px 0 8px; }
+  .bar i { position: absolute; top: 0; bottom: 0; }
+  .bar .search { background: var(--ok); }
+  .bar .model { background: var(--gold); }
+  .bar .voice { background: var(--muted); opacity: .6; }
+  .stats { display: flex; flex-wrap: wrap; gap: 4px 14px; }
+  .stats b { color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; }
+  .tag { padding: 1px 6px; border-radius: 6px; border: 1px solid var(--border); }
+  .tag.hedged { color: var(--warn); border-color: var(--warn); }
+  .legend { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 4px; }
+  .legend span::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 5px; }
+  .legend .l-search::before { background: var(--ok); }
+  .legend .l-model::before { background: var(--gold); }
+  .legend .l-voice::before { background: var(--muted); opacity: .6; }
+  footer { margin-top: 28px; color: var(--muted); font-size: 13px; }
+  footer code { background: var(--surface2); padding: 1px 5px; border-radius: 5px; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Talk to Krishna</h1>
+    <p>2,353 verses · Moss search + moss/fastlane-1</p>
+  </header>
+
+  <div class="stage">
+    <button id="mic" type="button" aria-label="Start listening">
+      <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+        <rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>
+      </svg>
+    </button>
+    <div id="state" role="status" aria-live="polite">Tap the mic and ask something, or type below.</div>
+    <form id="form">
+      <input id="text" type="text" autocomplete="off" placeholder="I keep worrying about whether my work will pay off…" aria-label="Your question">
+      <button class="send" type="submit">Ask</button>
+    </form>
+    <div class="opts">
+      <label><input id="hedge" type="checkbox" checked> Backup request after 350 ms</label>
+      <label><input id="speak" type="checkbox" checked> Speak the answer</label>
+    </div>
+  </div>
+
+  <div id="chat" aria-live="polite"></div>
+
+  <footer>
+    Speech recognition and the voice run in your browser (Chrome). The answer is streamed from Moss Inference with
+    <code>X-Moss-Indexes: dharma-verses</code>, and the voice starts on the first finished sentence, not the end of the reply.
+  </footer>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+const chat = $('chat'), mic = $('mic'), state = $('state');
+const history = [];
+let recognition = null, listening = false, current = null;
+
+const setState = s => { state.textContent = s; };
+const ms = v => v == null ? '–' : Math.round(v) + ' ms';
+const esc = s => s.replace(/[&<>]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;'}[c]));
+const withVerses = s => esc(s).replace(/((?:Bhagavad )?Gita|[A-Z][a-z]+ Upanishad|Rig Veda) (\d+(?:[.\-:]\d+)*)/g, '<span class="verse">$1 $2</span>');
+
+let exchange = null;
+function addTurn(cls, who) {
+  if (cls === 'user') {  // newest exchange on top, question above its answer
+    exchange = document.createElement('div');
+    exchange.className = 'exchange';
+    chat.prepend(exchange);
+  }
+  const el = document.createElement('div');
+  el.className = 'turn ' + cls;
+  el.innerHTML = `<div class="who">${who}</div><div class="body"></div>`;
+  exchange.appendChild(el);
+  return el;
+}
+
+function stopEverything() {
+  if (current) { current.abort.abort(); current = null; }
+  speechSynthesis.cancel();
+  mic.classList.remove('speaking');
+}
+
+// Speak sentence by sentence as text streams in.
+function makeSpeaker(onFirstAudio) {
+  let buffer = '', started = false, pending = 0, closed = false, onIdle = () => {};
+  const say = text => {
+    if (!$('speak').checked || !text.trim()) return;
+    const u = new SpeechSynthesisUtterance(text.trim());
+    u.rate = 1.02;
+    pending++;
+    u.onstart = () => { if (!started) { started = true; onFirstAudio(); } mic.classList.add('speaking'); };
+    u.onend = u.onerror = () => { if (--pending === 0 && closed) { mic.classList.remove('speaking'); onIdle(); } };
+    speechSynthesis.speak(u);
+  };
+  return {
+    push(delta) {
+      buffer += delta;
+      let m;
+      while ((m = buffer.match(/^([\s\S]*?[.!?])(\s+|$)(?=[A-Z"']|$)/)) && m[1].trim().length > 12) {
+        say(m[1]);
+        buffer = buffer.slice(m[0].length);
+      }
+    },
+    end(cb) { closed = true; onIdle = cb || onIdle; say(buffer); buffer = ''; if (pending === 0) onIdle(); },
+  };
+}
+
+function renderHud(el, t) {
+  const end = Math.max(t.voice ?? 0, t.firstWord ?? 0, 1);
+  const scale = v => Math.min(100, (v / end) * 100);
+  const search = Math.min(t.search ?? 0, t.firstWord ?? 0);
+  el.innerHTML = `
+    <div class="legend"><span class="l-search">search</span><span class="l-model">model to first word</span><span class="l-voice">browser voice start</span></div>
+    <div class="bar" role="img" aria-label="Timeline from end of speech to first spoken word">
+      <i class="search" style="left:0;width:${scale(search)}%"></i>
+      <i class="model" style="left:${scale(search)}%;width:${scale((t.firstWord ?? 0) - search)}%"></i>
+      ${t.voice != null ? `<i class="voice" style="left:${scale(t.firstWord)}%;width:${scale(t.voice - t.firstWord)}%"></i>` : ''}
+    </div>
+    <div class="stats">
+      <span>search <b>${ms(t.search)}</b></span>
+      <span>first word <b>${ms(t.firstWord)}</b></span>
+      <span>voice starts <b>${t.voice == null ? ($('speak').checked ? '…' : 'off') : ms(t.voice)}</b></span>
+      <span>full reply <b>${ms(t.total)}</b></span>
+      <span class="tag ${t.hedged ? 'hedged' : ''}">${t.hedged ? 'backup sent, ' + t.winner + ' won' : 'no backup needed'}</span>
+    </div>`;
+}
+
+async function ask(question) {
+  question = question.trim();
+  if (!question) return;
+  stopEverything();
+  const t0 = performance.now();
+  addTurn('user', 'You').querySelector('.body').textContent = question;
+  const turn = addTurn('krishna', 'Krishna');
+  const bodyEl = turn.querySelector('.body');
+  const hud = document.createElement('div');
+  hud.className = 'hud';
+  turn.appendChild(hud);
+  history.push({role: 'user', content: question});
+  const abort = new AbortController();
+  current = {abort};
+  const t = {};
+  const speaker = makeSpeaker(() => { t.voice = performance.now() - t0; renderHud(hud, t); });
+  let text = '';
+  setState('Krishna is answering…');
+  try {
+    const res = await fetch('/ask', {method: 'POST', headers: {'Content-Type': 'application/json'}, signal: abort.signal,
+      body: JSON.stringify({messages: history.slice(-8), hedge: $('hedge').checked})});
+    if (!res.ok) throw new Error('Server answered ' + res.status);
+    const reader = res.body.getReader(), dec = new TextDecoder();
+    let buf = '';
+    for (;;) {
+      const {done, value} = await reader.read();
+      if (done) break;
+      buf += dec.decode(value, {stream: true});
+      let i;
+      while ((i = buf.indexOf('\n\n')) >= 0) {
+        const block = buf.slice(0, i); buf = buf.slice(i + 2);
+        const ev = (block.match(/^event: (.*)$/m) || [])[1];
+        const data = JSON.parse((block.match(/^data: (.*)$/m) || [, '{}'])[1]);
+        if (ev === 'meta') {
+          t.search = data.retrieve_ms == null ? null : parseFloat(data.retrieve_ms);
+          t.hedged = data.hedged; t.winner = data.winner;
+        } else if (ev === 'delta') {
+          if (t.firstWord == null) t.firstWord = performance.now() - t0;
+          text += data.text;
+          bodyEl.innerHTML = withVerses(text);
+          speaker.push(data.text);
+          renderHud(hud, t);
+        } else if (ev === 'done') {
+          t.total = performance.now() - t0;
+          t.hedged = data.hedged; t.winner = data.winner;
+          if (!text && data.errors && data.errors.length) throw new Error(JSON.stringify(data.errors[0]).slice(0, 200));
+        }
+      }
+    }
+    history.push({role: 'assistant', content: text});
+    renderHud(hud, t);
+    speaker.end(() => setState('Tap the mic to ask again. Tapping while Krishna speaks interrupts.'));
+  } catch (e) {
+    if (e.name === 'AbortError') { bodyEl.innerHTML = withVerses(text) + ' <em>(interrupted)</em>'; return; }
+    bodyEl.textContent = 'Something went wrong: ' + e.message;
+    setState('That did not work. Try again.');
+  } finally {
+    if (current && current.abort === abort) current = null;
+  }
+}
+
+function setupRecognition() {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) return null;
+  const r = new SR();
+  r.lang = 'en-US'; r.interimResults = true; r.continuous = false;
+  r.onstart = () => { listening = true; mic.classList.add('listening'); mic.setAttribute('aria-label', 'Stop listening'); setState('Listening…'); };
+  r.onresult = e => {
+    const res = e.results[e.results.length - 1];
+    $('text').value = res[0].transcript;
+    if (res.isFinal) { const q = res[0].transcript; $('text').value = ''; ask(q); }
+  };
+  r.onerror = e => setState(e.error === 'not-allowed' ? 'Microphone access was blocked. Allow it for this page, or type instead.'
+                                                       : e.error === 'no-speech' ? 'I did not hear anything. Tap the mic and try again.'
+                                                       : 'Speech recognition stopped: ' + e.error);
+  r.onend = () => { listening = false; mic.classList.remove('listening'); mic.setAttribute('aria-label', 'Start listening'); };
+  return r;
+}
+
+mic.addEventListener('click', () => {
+  stopEverything();
+  if (!recognition) recognition = setupRecognition();
+  if (!recognition) { setState('This browser has no speech recognition. Use Chrome, or type your question.'); return; }
+  if (listening) { recognition.stop(); return; }
+  fetch('/warm', {method: 'POST'}).catch(() => {});
+  try { recognition.start(); } catch (_) {}
+});
+
+$('form').addEventListener('submit', e => { e.preventDefault(); const q = $('text').value; $('text').value = ''; ask(q); });
+</script>
+</body>
+</html>

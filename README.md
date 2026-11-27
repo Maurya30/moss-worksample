@@ -10,10 +10,12 @@ with the Python SDK 1.26.0 and plain HTTPS calls. Total spend was $0.57 of the $
 |---|---|
 | `01_inference_latency.py` | Time to first token on `/v1/responses`, 240 streamed requests |
 | `02_inference_behaviour.py` | Grounding accuracy, both caches, error shapes, rate limit, stream endings |
-| `04_inference_followups.py` | Reply cache after an index update, the 32-index limit, empty input |
+| `04_inference_followups.py` | Reply cache after an index update, the 32-index limit, empty input, idle index |
 | `05_dharma.py` | Moss on my own app: 2,353 scripture verses, 20 questions, next to the app's live backend |
 | `03_tasks.py` | 11 browser tasks with known answers, then validation, idempotency, limits, cancel, queue |
 | `06_tasks_followups.py` | Which JSON Schema keywords `verification` actually checks |
+| `hedge.py`, `07_hedge_benchmark.py` | A client that sends a backup request when the first is slow, and its benchmark |
+| `voice/` | Talk to Krishna: a voice demo on the Dharma index |
 | `logs/` | One JSON line per request or task, with request ids |
 | `data/` | The made-up FAQ (16 facts a model cannot guess) and its questions |
 
@@ -38,8 +40,10 @@ Times start when the request is sent on an open connection.
 
 - The portal's Logs page reports first token p50 of about 54 ms plain and 90 ms grounded for the
   same requests, so roughly 85 to 100 ms of my number is the network path from Ontario.
-- `X-Moss-Retrieve-Ms` was 12.8 ms at the median. One request out of 80 grounded ones reported
-  1,274 ms, and one of 20 in the Dharma run reported 739 ms. Both showed up as slow first tokens.
+- `X-Moss-Retrieve-Ms` was 12.8 ms at the median. Two searches were slow: 1,274 ms and 739 ms.
+  Both were the first request ever sent to a newly created index. An index left idle for 30 minutes
+  answered in 10 ms, and 400 later requests had no slow search at all (see Hedging below). So it is
+  a one-time cold start per index, not a random tail.
 - Opening a new TLS connection cost another 123 to 153 ms at the median, so keep-alive matters more
   than anything else a client can do.
 
@@ -100,6 +104,41 @@ system prompt, then Claude Haiku, on a Vercel backend. I put the same 2,353 vers
   header-based search adds. Dharma caps this at 2 verses and 150 words, and I would want that control.
 - The first local query after `load_index` returned its hits with a score of 0.0. Later queries had
   real scores.
+
+## What I built with it
+
+### Talk to Krishna (`voice/`)
+
+A voice version of Dharma's guide. You ask a question out loud, and the answer is spoken back from
+the 2,353 verses, with a timeline under each answer showing search time, time to first word and
+when the voice started.
+
+- `python3 voice/server.py`, then open http://localhost:8787 in Chrome.
+- The browser does speech-to-text and text-to-speech. The server keeps the key off the page and
+  streams from Moss with `X-Moss-Indexes: dharma-verses`.
+- The voice starts on the first finished sentence, not at the end of the reply, so the wait a person
+  hears is close to the first-word time. Tapping the mic while it speaks cuts it off and closes the
+  stream, which stops the model.
+- The server keeps warm TLS connections and refills them when the mic opens, because a new
+  connection cost more than the model did in the latency runs.
+- Typed questions measured in the page: search 9 to 12 ms, first word 172 to 292 ms.
+- It is a separate page. It does not change the Dharma app or its backend.
+
+### Hedging (`hedge.py`)
+
+Before I knew the slow searches were cold starts, I wrote a client that sends the same request on a
+second warm connection if no text has arrived after 350 ms, and uses whichever answers first.
+I then ran 200 plain and 200 hedged requests, alternating, grounded in the Dharma index.
+
+| Arm | p50 | p90 | p99 | max | Over 500 ms | Backups sent |
+|---|---|---|---|---|---|---|
+| Plain | 180 ms | 248 ms | 308 ms | 434 ms | 0 | 0 |
+| Hedged | 182 ms | 232 ms | 267 ms | 338 ms | 0 | 0 |
+
+No request in either arm was slow enough to trigger a backup, so this run shows no benefit from
+hedging and I am not claiming one. What it does show is a steady first token: 400 grounded requests
+with a worst case of 434 ms from Ontario. The voice demo keeps the hedge on as insurance, and the
+fix for the cold start is simpler: send one throwaway grounded request after creating an index.
 
 ## Tasks API
 
